@@ -49,3 +49,9 @@ Dari folder repo di Windows PowerShell, jalankan `powershell -NoProfile -Executi
 Acuan wajah Gaellry adalah potret terbaru dari pemilik. Adegan uji mempertahankan ciri Groot pada gambar Autumn Village Walk. Saat pemain mendekat, Groot mengangkat kepala. Sapaan menahan gerak, mendekatkan kamera pada kedua karakter, lalu memberi pemain pilihan Elus Groot atau Lanjut berjalan. Elusan membuat Gaellry membungkuk dan mengarah ke kepala Groot. Setelah momen selesai pemain dapat bergerak kembali dan mengulangi sapaan.
 
 Seusai sapaan, tujuan mengarahkan pemain ke pintu cottage dan penjaga kebun. Memeriksa pintu atau berbicara menampilkan satu panel bawah dengan potret dari model permainan. Tombol kembali dan Esc mengembalikan kontrol. Penjaga kebun, dialog dan petunjuk bunga putih adalah materi uji tahap pertama. Identitas dan naskah cerita untuk produksi masih terbuka.
+
+## Penerapan acuan karakter C — 30 November 2026
+
+Arahan visual sekarang mengikuti pilihan pemilik C — Ilustratif; lihat [Art Direction C](ArtDirection-Character-C.md). Wajah bersama dimuat dari game/assets/gaellry-c.webp. Pemetaan dan bentuk wajah ada di game/face.ts. Permukaan rambut terhubung ada di game/hair.ts; pakaian dan Groot berada di game/companions.ts. Potret dialog tetap berasal dari model permainan.
+
+Geometri unik tanpa UV digabung per bagian bergerak dengan vertex colors. Bagian yang berulang tetap memakai instancing. Kepala, lengan, kaki, serta ekor mempertahankan hierarki animasi semula. Kamera sapaan menampilkan sudut tiga perempat wajah. Gunakan screenshot desktop dan HP dari build produksi sebagai bukti visual; uji perangkat fisik tetap diperlukan sebelum mengklaim target performa.

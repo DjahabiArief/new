@@ -1,12 +1,12 @@
 import { makeGardener } from './gardener';
-import { localFacePaint } from './face';
+import { loadFacePaint } from './face';
 import { portrait } from './portraits';
 import * as T from 'three';
 import { buildVillage } from './village';
 import { makeGaellry, makeGroot } from './companions';
 
 async function start() {
-  const facePaint = await localFacePaint();
+  const facePaint = await loadFacePaint();
   const world = document.querySelector<HTMLElement>('#world')!;
   const goal = document.querySelector('#goal')!;
   const action = document.querySelector<HTMLButtonElement>('#action')!;
@@ -398,7 +398,7 @@ async function start() {
     // Keep the same side of the pair while bringing the lens slightly toward Gaellry�s face.
     const facing = girl.root.rotation.y;
     const side = Math.sin(cameraYaw - facing) >= 0 ? 1 : -1;
-    viewYaw = turn(viewYaw, close ? facing + side * 1.39 : cameraYaw, follow);
+    viewYaw = turn(viewYaw, close ? facing + side * 0.93 : cameraYaw, follow);
     const reach = Math.hypot(offset.x, offset.z);
     camera.position.set(
       focus.x + reach * Math.sin(viewYaw),

@@ -42,6 +42,10 @@ Rekaman memperlihatkan **hasil interaksi**. Jenis engine, aturan kamera saat pem
 
 Pilihan artistik yang perlu ditinjau pertama adalah **satu adegan halaman rumah dan kebun dari kamera permainan yang sebenarnya**, dengan Gaellry dan Groot pada ukuran bermain. Adegan ini menjadi pembanding bagi lingkungan, kontrol, dan identitas karakter di chapter berikutnya.
 
+### Keputusan visual karakter — 30 November 2026
+
+Pemilik menetapkan pilihan **C — Ilustratif** dari gambar pembanding wajah sebagai acuan Gaellry dan Groot, kemudian meminta penerapan mengikuti konsep *Gaellry and Groot at Home*. Rincian ciri ada pada [Art Direction C](ArtDirection-Character-C.md). Pilihan desain ini disetujui; kemiripan model hasil implementasi tetap harus dinilai dari build yang berjalan dan belum dinyatakan diterima.
+
 ## 4. Kontrol dan respons
 
 | Tindakan | HP / tablet | Desktop yang diusulkan | Respons yang diharapkan |

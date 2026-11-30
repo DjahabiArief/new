@@ -1,7 +1,8 @@
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as T from 'three';
 
 // Each rigid part shares one draw call per shape, including the stones, roof tiles and leaves.
-const sphere = new T.SphereGeometry(1, 18, 14);
+const sphere = new T.SphereGeometry(1, 28, 20);
 const landscapeOval = new T.SphereGeometry(1, 9, 6);
 const cube = new T.BoxGeometry(1, 1, 1);
 const cylinder = new T.CylinderGeometry(1, 1, 1, 12);
@@ -54,7 +55,16 @@ export class Forms {
     this.mesh(cylinder, c, a.lerp(b, 0.5).toArray() as Vec, [r, delta.length(), r], [e.x, e.y, e.z]);
   }
   finish(parent: T.Object3D, scenery = false) {
+    // Authored curls and fur have unique cross sections. Bake those into one colored mesh.
+    const ribbons:T.BufferGeometry[]=[];
     for (const [geo, items] of this.batches) {
+      if(!geo.attributes.uv && items.length===1 && !scenery){
+        const baked=geo.clone();baked.applyMatrix4(items[0].matrix);
+        const color=items[0].color, colors=new Float32Array(baked.attributes.position.count*3);
+        for(let i=0;i<colors.length;i+=3){colors[i]=color.r;colors[i+1]=color.g;colors[i+2]=color.b;}
+        baked.setAttribute('color',new T.BufferAttribute(colors,3));ribbons.push(baked);
+        continue;
+      }
       const mesh = new T.InstancedMesh(
         scenery && geo === sphere ? landscapeOval : geo,
         scenery ? sceneryMaterial : material,
@@ -67,6 +77,12 @@ export class Forms {
       mesh.castShadow = scenery;
       mesh.receiveShadow = true;
       parent.add(mesh);
+    }
+    if(ribbons.length){
+      const merged=mergeGeometries(ribbons);
+      ribbons.forEach(g=>g.dispose());
+      const surface=material.clone();surface.vertexColors=true;
+      const mesh=new T.Mesh(merged,surface);mesh.receiveShadow=true;parent.add(mesh);
     }
   }
 }

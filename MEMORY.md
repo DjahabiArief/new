@@ -14,8 +14,20 @@ Di desktop, WASD atau panah menggerakkan Gaellry. E atau klik memicu sapaan. Di 
 
 ## Tahap pertama yang dapat dimainkan — 30 November 2026
 
-Potret terbaru pemilik menjadi acuan wajah Gaellry. Model menampilkan rahang meruncing, iris biru abu-abu, rambut perak dan tanda kecil di bawah bibir. Preview lokal pemilik memuat tekstur wajah personal. Build publik memakai wajah ilustrasi bawaan. Untuk mempertahankan tekstur lokal ketika memindahkan proyek, sertakan game/personal/gaellry.webp secara privat dan bangun ulang. Folder personal dan tangkapan layar dari preview lokal dikecualikan dari Git.
+Pada awal tahap ini, preview lokal memakai tekstur wajah personal dan build publik memakai wajah bawaan. Pendekatan tersebut digantikan oleh keputusan gaya C di bawah. Riwayat ini tidak lagi menjadi instruksi menjalankan build terbaru.
 
 Pemain mendekati Groot, menyapa, lalu memilih Elus Groot atau Lanjut berjalan. Sapaan dapat diulang. Saat disentuh, Gaellry menunduk dan tangannya mengikuti kepala Groot. Setelah sapaan, pemain dapat memeriksa pintu dan berbicara kepada penjaga kebun. Identitas penolong dan petunjuk bunga putih bersifat sementara untuk penilaian adegan. Status interaksi berlaku selama sesi.
 
 Build produksi pribadi dan publik berhasil. Build publik dibuka di Chrome tanpa tekstur lokal. Di Windows Chrome, uji keyboard mencakup kedua pilihan Groot, interaksi ulang, pintu, dialog penolong dan kembalinya kontrol. Uji sentuh pada emulasi 393 × 852 mencakup joystick, tombol sapaan, perubahan ke orientasi lanskap saat pilihan terbuka, elusan dan kembali ke halaman. Docker Compose lolos validasi konfigurasi. Uji container di Docker Desktop Windows dan pengukuran pada HP fisik masih terbuka, begitu juga penilaian pemilik terhadap kemiripan Gaellry dan Groot.
+
+## Acuan karakter C — 30 November 2026
+
+Pemilik memilih **C — Ilustratif**, meminta preview versi game, lalu mengizinkan penerapannya agar semirip mungkin dengan gambar konsep. Acuan terbaru adalah *Gaellverse Character Face Style Comparison* (kolom C) dan *Gaellry and Groot at Home*. Rincian ciri dan batas implementasi ada dalam [Art Direction C](docs/ArtDirection-Character-C.md). Jangan mengganti pilihan ini dengan desain baru tanpa arahan pemilik.
+
+Wajah memakai tekstur ilustrasi baru di repo dan permukaan kepala yang dibentuk ulang. Semua build memakai tekstur yang sama; folder personal lama tidak digunakan. Rambut memakai permukaan terhubung bergelombang dan bagian depan yang membingkai wajah. Groot mendapat moncong, telinga jatuh, bulu dada dan ekor yang diperjelas. Mantel camel, syal burgundy, rok kotak, tas dan sepatu bertali mengikuti konsep. Kamera sapaan bergeser agar wajah Gaellry terlihat. Panel dialog memakai krem, cokelat dan hijau, dengan potret dari model yang dimainkan.
+
+**Status visual:** implementasi masih berupa pendekatan 3D prosedural. Anatomi, rambut, lipatan kain, bulu dan ekspresi belum menyamai ilustrasi konsep dan belum mendapat persetujuan visual pemilik. Jangan menyebut screenshot game sebagai identik dengan konsep. Jangan mengganti screenshot game dengan gambar generatif ketika melaporkan hasil implementasi.
+
+**Lingkup:** perubahan ini mengubah karakter, material, kamera sapaan dan tampilan panel. Cerita, tujuan prolog, kontrol dan status sesi dipertahankan. Login dan save permanen belum menjadi bagian adegan ini.
+
+**Verifikasi versi C.** Build produksi Vite berhasil. Pengujian pada Chrome Windows dengan keyboard dan emulasi sentuh 393 × 852 lulus: mendekati Groot, kedua pilihan dialog, mengulangi sapaan, elusan, kembali berjalan, perubahan orientasi, pintu, dan penjaga kebun. Tidak ditemukan page error pada alur tersebut. Docker Compose lolos validasi konfigurasi. Pengujian container dan HP fisik belum dilakukan. Tekstur wajah dikodekan ke WebP (83 KB) agar lebih cepat dimuat; screenshot akhir berasal dari build produksi.

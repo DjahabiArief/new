@@ -320,3 +320,12 @@ button:disabled {
     padding: 7px 10px;
   }
 }
+
+/* The warm parchment and green choices follow the approved concept C. */
+#encounter{border:1px solid #a77743;border-radius:21px;background:#fff0d9;outline:1px solid #cdb085;outline-offset:-6px;box-shadow:0 7px 25px #3b291d38}
+#speaker{color:#65472d;font-size:23px}
+#line{font-family:Georgia,serif;font-style:italic;font-size:17px;color:#694b35}
+#speaker-art{border-radius:12px;border:1px solid #d8bd99}
+#pet{background:#31472e;border:1px solid #a78249}
+.options button{border-radius:13px;padding:10px 20px}
+@media(max-width:450px){#speaker{font-size:20px}#line{font-size:16px}.options button{padding:8px 10px}}
