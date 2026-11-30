@@ -1,0 +1,13 @@
+name: gaellverse-c2
+services:
+  game:
+    build:
+      context: ./game
+      dockerfile: Dockerfile.c2
+    ports:
+      - "127.0.0.1:${GAELLVERSE_C2_PORT:-5184}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 3s
+      timeout: 2s
+      retries: 10

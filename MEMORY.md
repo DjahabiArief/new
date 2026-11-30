@@ -31,3 +31,11 @@ Wajah memakai tekstur ilustrasi baru di repo dan permukaan kepala yang dibentuk 
 **Lingkup:** perubahan ini mengubah karakter, material, kamera sapaan dan tampilan panel. Cerita, tujuan prolog, kontrol dan status sesi dipertahankan. Login dan save permanen belum menjadi bagian adegan ini.
 
 **Verifikasi versi C.** Build produksi Vite berhasil. Pengujian pada Chrome Windows dengan keyboard dan emulasi sentuh 393 × 852 lulus: mendekati Groot, kedua pilihan dialog, mengulangi sapaan, elusan, kembali berjalan, perubahan orientasi, pintu, dan penjaga kebun. Tidak ditemukan page error pada alur tersebut. Docker Compose lolos validasi konfigurasi. Pengujian container dan HP fisik belum dilakukan. Tekstur wajah dikodekan ke WebP (83 KB) agar lebih cepat dimuat; screenshot akhir berasal dari build produksi.
+
+## Penolakan model dan preview C2 — 30 November 2026
+
+Pemilik menolak hasil model C pada 89fc6fc dan meminta dibuat ulang. Acuan ilustrasi C tetap berlaku. Preview alternatif memakai karakter ilustratif 2.5D di dunia 3D, dengan aset diam, berjalan dan elusan. Pemilik meminta pekerjaan ini dilanjutkan; persetujuan visual final belum dicatat. Versi ini disimpan pada branch preview/character-c2 agar tidak mengganti main tanpa penilaian.
+
+Lihat docs/Preview-C2.md dan game/c2/README.md untuk sumber, kontrol, batas animasi, preview HTML mandiri, serta PowerShell + Docker. Build produksi berhasil. Uji alur dasar C2 pernah lulus di Windows sebelum perpindahan lingkungan. Browser QA Linux menonaktifkan WebGL; uji visual perubahan terakhir, sentuhan, Docker Desktop dan HP fisik belum selesai. Jangan melaporkan pengujian tersebut lulus.
+
+Preview mandiri `docs/preview/GAELLVERSE-C2.html` selesai, sekitar 4,8 MB. `node scripts/build-c2-preview.mjs` membangun ulang file tersebut dari sumber. Validasi statis memastikan enam aset WebP tertanam identik dengan sumber, tidak ada src/href eksternal, sintaks JavaScript valid, dan bingkai sprite tidak keluar dari gambar. Seluruh 14 pemeriksaan kontrak repo lulus. Pemeriksaan ini tidak menggantikan uji browser; pembukaan HTML mandiri di komputer pemilik masih perlu diuji. Langkah berikutnya adalah menilai hasil C2 dan memutuskan apakah pendekatan ilustrasi 2.5D sesuai sebelum mengubah versi utama.
