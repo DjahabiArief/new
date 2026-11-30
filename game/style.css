@@ -182,3 +182,141 @@ button:disabled {
   background: #f6e6c6;
   border-color: #66583f;
 }
+.journal {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 17px 8px 8px;
+}
+#avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #c9b589;
+  display: block;
+}
+.engaged .controls,
+.engaged #pad,
+.engaged .journal {
+  display: none;
+}
+#encounter {
+  position: fixed;
+  bottom: max(var(--edge), env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(628px, calc(100% - 2 * var(--edge)));
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 0 16px;
+  padding: 15px 19px;
+  border: 1px solid #ae9568;
+  border-top: 3px solid #ad8754;
+  border-radius: 7px 16px 7px 16px;
+  background: linear-gradient(115deg, #fff6de, #f3e4c8);
+  color: #322c25;
+  box-shadow: 0 6px 30px #33261347;
+}
+#speaker-art {
+  display: block;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid #c1ae8b;
+  align-self: center;
+}
+#speaker {
+  margin: 0 0 4px;
+  color: #584530;
+  font:
+    600 21px/1.1 Georgia,
+    serif;
+}
+.speech {
+  align-self: center;
+}
+#line {
+  margin: 0;
+  font:
+    15px/1.4 'Segoe UI',
+    sans-serif;
+}
+.options {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 11px;
+}
+.options button {
+  position: static;
+  min-height: 44px;
+  display: inline-flex;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 7px;
+  box-shadow: none;
+  outline: none;
+}
+#pet {
+  color: #fff6df;
+  background: #394637;
+  border-color: #354235;
+}
+#leave {
+  color: #4c4031;
+  background: #f8ecd5;
+  border: 1px solid #b6a587;
+}
+.options button:focus-visible {
+  outline: 3px solid #4e6570;
+  outline-offset: 2px;
+}
+@media (max-width: 450px) {
+  .journal {
+    gap: 9px;
+  }
+  #avatar {
+    width: 40px;
+    height: 40px;
+  }
+  #encounter {
+    padding: 12px;
+    grid-template-columns: 49px 1fr;
+    gap: 0 10px;
+  }
+  #speaker-art {
+    width: 49px;
+    height: 49px;
+  }
+  .options button {
+    flex: 1;
+  }
+  .options {
+    margin-top: 10px;
+  }
+  #speaker {
+    font-size: 19px;
+  }
+}
+@media (max-height: 460px) and (min-width: 540px) {
+  #encounter {
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    padding: 8px 12px;
+    column-gap: 10px;
+    width: min(780px, 95%);
+  }
+  #speaker-art {
+    width: 42px;
+    height: 42px;
+  }
+  .options {
+    grid-column: 3;
+    margin: 0;
+  }
+  .options button {
+    padding: 7px 10px;
+  }
+}

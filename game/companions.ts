@@ -1,3 +1,4 @@
+import { makeFace } from './face';
 import * as T from 'three';
 import { Forms, group } from './art';
 
@@ -68,7 +69,7 @@ function hairLock(f: Forms, c: number, points: number[][], width: number, depth:
   f.mesh(g, c, [0, 0, 0], [1, 1, 1]);
 }
 
-export function makeGaellry(parent: T.Object3D) {
+export function makeGaellry(parent: T.Object3D, localPaint?: HTMLImageElement) {
   const root = group(parent),
     body = group(root),
     f = new Forms();
@@ -77,9 +78,9 @@ export function makeGaellry(parent: T.Object3D) {
     trim = 0x79543d,
     scarf = 0x71383a;
   const skin = 0xf0c6ae,
-    hair = 0xd4c4ab;
+    hair = 0xe3dfe0;
   const legs = [-1, 1].map((side) => {
-    const leg = group(body, side * 0.114, 0.71, 0),
+    const leg = group(root, side * 0.114, 0.71, 0),
       l = new Forms();
     l.oval(0x473d38, [0, -0.22, 0.01], [0.087, 0.24, 0.079]);
     l.oval(0x604333, [0, -0.52, 0], [0.1, 0.19, 0.105]);
@@ -124,17 +125,19 @@ export function makeGaellry(parent: T.Object3D) {
   f.oval(0x864448, [0.147, 1.17, 0.236], [0.069, 0.209, 0.036], [0, 0, 0.16]);
   for (const y of [1.04, 1.085]) f.box(0xb78576, [0.17, y, 0.268], [0.103, 0.013, 0.009], [0, 0, 0.14]);
   // Face, swept fringe and long half-up hair have distinct profiles at gameplay scale.
-  f.oval(skin, [0, 1.66, 0.019], [0.232, 0.279, 0.201]);
-  f.oval(0xeab79b, [0, 1.624, 0.211], [0.032, 0.045, 0.036]);
-  f.oval(0xac6f68, [0, 1.556, 0.203], [0.044, 0.009, 0.009]);
-  f.oval(hair, [0, 1.788, -0.02], [0.244, 0.192, 0.215]);
-  f.oval(0xb4a48d, [0, 1.438, -0.148], [0.257, 0.496, 0.134]);
+  const head = group(body, 0, 1.44, 0);
+  const features = group(head, 0, -1.44, 0);
+  const locks = new Forms();
+  makeFace(features, localPaint);
+  locks.oval(skin, [0, 1.425, 0], [0.102, 0.122, 0.086]);
+  locks.oval(hair, [0, 1.81, -0.072], [0.24, 0.164, 0.184]);
+  locks.oval(0xb7afb3, [0, 1.438, -0.148], [0.257, 0.496, 0.134]);
   for (let i = -5; i <= 5; i++) {
     const t = i / 5,
       z = -0.279 + 0.109 * t * t;
     hairLock(
-      f,
-      i % 2 === 0 ? hair : 0xc6b49b,
+      locks,
+      i % 2 === 0 ? hair : 0xc9c1c4,
       [
         [t * 0.105, 1.91, z + 0.087],
         [t * 0.204, 1.71, z],
@@ -147,14 +150,25 @@ export function makeGaellry(parent: T.Object3D) {
     );
   }
   for (const s of [-1, 1]) {
-    f.oval(0xf3e5d8, [s * 0.087, 1.684, 0.197], [0.05, 0.027, 0.012]);
-    f.oval(0x756e64, [s * 0.088, 1.683, 0.209], [0.023, 0.025, 0.01]);
-    f.oval(0x3b3533, [s * 0.089, 1.686, 0.217], [0.013, 0.017, 0.006]);
-    f.oval(0xfff8ef, [s * 0.089 - 0.005, 1.695, 0.222], [0.006, 0.006, 0.004]);
-    f.oval(0x776353, [s * 0.086, 1.709, 0.194], [0.051, 0.008, 0.01], [0, 0, -s * 0.1]);
-    f.oval(0xb09a81, [s * 0.09, 1.744, 0.183], [0.05, 0.009, 0.013], [0, 0, -s * 0.1]);
+    // A few fine strands catch the light along the part and the edge of each temple.
+    for (let j = 0; j < 6; j++) {
+      const u = j / 5;
+      hairLock(
+        locks,
+        j % 2 ? 0xd6cfd4 : 0xe9e4e7,
+        [
+          [s * (0.012 + u * 0.04), 1.969 - u * 0.019, 0.043],
+          [s * (0.085 + u * 0.082), 1.917 - u * 0.018, 0.128 - u * 0.09],
+          [s * (0.156 + u * 0.075), 1.84 - u * 0.026, 0.14 - u * 0.11],
+          [s * (0.21 + u * 0.025), 1.7, 0.095 - u * 0.11],
+          [s * (0.22 - u * 0.006), 1.55 - u * 0.21, 0.06 - u * 0.12],
+        ],
+        0.022,
+        0.014,
+      );
+    }
     hairLock(
-      f,
+      locks,
       hair,
       [
         [0.031, 1.956, 0.076],
@@ -167,8 +181,8 @@ export function makeGaellry(parent: T.Object3D) {
       0.025,
     );
     hairLock(
-      f,
-      0xd2c1a8,
+      locks,
+      0xdad3d6,
       [
         [s * 0.156, 1.841, 0.11],
         [s * 0.215, 1.733, 0.09],
@@ -179,10 +193,56 @@ export function makeGaellry(parent: T.Object3D) {
       0.039,
       0.031,
     );
-    f.oval(0xb99867, [s * 0.227, 1.537, 0.015], [0.018, 0.025, 0.013]);
+    locks.oval(0xb99867, [s * 0.227, 1.537, 0.015], [0.018, 0.025, 0.013]);
   }
+  for (const side of [-1, 1])
+    for (let i = 0; i < 12; i++) {
+      const u = i / 11;
+      hairLock(
+        locks,
+        i % 3 === 0 ? 0xd3cbd1 : 0xddd7db,
+        [
+          [side * (0.009 + 0.01 * u), 1.965, 0.01 - 0.11 * u],
+          [side * 0.11, 1.939, 0.085 - 0.19 * u],
+          [side * (0.179 + 0.031 * u), 1.879, 0.125 - 0.25 * u],
+          [side * (0.212 + 0.022 * u), 1.753, 0.114 - 0.2 * u],
+          [side * (0.22 + 0.015 * u), 1.584, 0.088 - 0.16 * u],
+          [side * (0.2 + 0.045 * u), 1.408, 0.111 - 0.19 * u],
+        ],
+        0.023,
+        0.013,
+      );
+    }
+  locks.finish(features);
   f.finish(body);
-  return { root, body, legs, arms };
+  return { root, body, head, legs, arms };
+}
+
+// Cross sections along the spine and snout keep the retriever silhouette continuous in profile.
+function canineProfile(rows: number[][]) {
+  const verts: number[] = [],
+    index: number[] = [],
+    sides = 28;
+  const curve = new T.CatmullRomCurve3(rows.map(([z, y]) => new T.Vector3(z, y, 0)));
+  const radii = new T.CatmullRomCurve3(rows.map(([, , w, h]) => new T.Vector3(w, h, 0)));
+  const count = (rows.length - 1) * 4;
+  for (let i = 0; i <= count; i++) {
+    const p = curve.getPoint(i / count),
+      r = radii.getPoint(i / count);
+    for (let j = 0; j <= sides; j++) {
+      const a = (j * 2 * Math.PI) / sides;
+      verts.push(Math.max(0.001, r.x) * Math.cos(a), p.y + Math.max(0.001, r.y) * Math.sin(a), p.x);
+      if (i < count && j < sides) {
+        const n = i * (sides + 1) + j;
+        index.push(n, n + 1, n + sides + 1, n + 1, n + sides + 2, n + sides + 1);
+      }
+    }
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(verts, 3));
+  g.setIndex(index);
+  g.computeVertexNormals();
+  return g;
 }
 
 export function makeGroot(parent: T.Object3D) {
@@ -195,13 +255,32 @@ export function makeGroot(parent: T.Object3D) {
     gold = 0xc1975c,
     light = 0xe1bd83,
     dark = 0xa37649;
-  f.oval(gold, [0, 0.5, -0.02], [0.228, 0.243, 0.466]);
+  f.mesh(
+    canineProfile([
+      [-0.51, 0.53, 0.01, 0.02],
+      [-0.43, 0.52, 0.137, 0.16],
+      [-0.29, 0.52, 0.216, 0.221],
+      [-0.1, 0.55, 0.189, 0.193],
+      [0.09, 0.54, 0.208, 0.235],
+      [0.27, 0.56, 0.225, 0.269],
+      [0.4, 0.61, 0.125, 0.2],
+      [0.44, 0.64, 0.01, 0.04],
+    ]),
+    gold,
+    [0, 0, 0],
+    [1, 1, 1],
+  );
   f.oval(light, [0, 0.554, 0.241], [0.221, 0.28, 0.217], [-0.18, 0, 0]);
+  const paws: T.Group[] = [];
   for (const s of [-1, 1]) {
     for (const z of [-0.271, 0.255]) {
-      f.oval(gold, [s * 0.146, 0.329, z], [0.087, 0.215, 0.097], [z < 0 ? -0.202 : 0.03, 0, 0]);
-      f.oval(light, [s * 0.146, 0.166, z + 0.014], [0.061, 0.151, 0.061]);
-      f.oval(0xdab783, [s * 0.146, 0.06, z + 0.06], [0.083, 0.057, 0.118]);
+      const paw = group(root, s * 0.146, 0.49, z),
+        limb = new Forms();
+      paws.push(paw);
+      limb.oval(gold, [0, -0.16, 0], [0.086, 0.214, 0.09], [z < 0 ? -0.21 : 0.03, 0, 0]);
+      limb.oval(light, [0, -0.324, 0.017], [0.061, 0.148, 0.059]);
+      limb.oval(0xdab783, [0, -0.43, 0.063], [0.081, 0.055, 0.108]);
+      limb.finish(paw);
     }
     for (let i = 0; i < 3; i++)
       f.oval(
@@ -213,11 +292,52 @@ export function makeGroot(parent: T.Object3D) {
   }
   f.oval(0x584738, [0, 0.714, 0.296], [0.163, 0.043, 0.146], [-0.39, 0, 0]);
   f.oval(0xc09e57, [0, 0.675, 0.427], [0.032, 0.044, 0.014]);
-  h.oval(gold, [0, 0.038, 0.012], [0.186, 0.193, 0.193]);
-  h.oval(0x674b3b, [0, -0.071, 0.174], [0.119, 0.048, 0.153]);
-  h.oval(light, [0, -0.025, 0.175], [0.13, 0.081, 0.164]);
+  h.mesh(
+    canineProfile([
+      [-0.19, 0.045, 0.01, 0.015],
+      [-0.13, 0.055, 0.15, 0.14],
+      [-0.045, 0.07, 0.19, 0.184],
+      [0.065, 0.057, 0.184, 0.159],
+      [0.135, 0.037, 0.149, 0.115],
+      [0.172, 0.01, 0.118, 0.077],
+      [0.264, -0.008, 0.107, 0.06],
+      [0.318, -0.007, 0.067, 0.05],
+    ]),
+    gold,
+    [0, 0, 0],
+    [1, 1, 1],
+  );
+  h.oval(0x664c42, [0, -0.071, 0.2], [0.104, 0.043, 0.125]);
+  h.oval(light, [0, -0.025, 0.175], [0.117, 0.064, 0.153]);
+  h.oval(0xb97870, [0, -0.093, 0.233], [0.058, 0.03, 0.073], [-0.12, 0, 0]);
   h.oval(0x393130, [0, 0.001, 0.319], [0.08, 0.049, 0.042]);
   for (const s of [-1, 1]) {
+    for (let j = 0; j < 6; j++) {
+      const n = j / 5;
+      hairLock(
+        h,
+        j % 2 ? 0xb48754 : 0xbc905e,
+        [
+          [s * 0.146, 0.13, -0.07 + n * 0.08],
+          [s * 0.206, 0.052, -0.07 + n * 0.105],
+          [s * 0.214, -0.057, -0.099 + n * 0.123],
+          [s * (0.189 + n * 0.01), -0.167 - n * 0.028, -0.119 + n * 0.126],
+        ],
+        0.028,
+        0.022,
+      );
+      hairLock(
+        f,
+        j % 2 ? light : 0xd4af7c,
+        [
+          [s * (0.09 + 0.022 * j), 0.736 - 0.018 * j, 0.326 - 0.025 * j],
+          [s * (0.116 + 0.018 * j), 0.58, 0.4 - 0.021 * j],
+          [s * (0.105 + 0.021 * j), 0.402 + 0.012 * j, 0.407 - 0.023 * j],
+        ],
+        0.037,
+        0.02,
+      );
+    }
     h.oval(dark, [s * 0.175, -0.045, -0.03], [0.064, 0.146, 0.107], [-0.24, 0, s * 0.15]);
     h.oval(0xb28757, [s * 0.207, -0.07, -0.024], [0.038, 0.106, 0.073], [-0.23, 0, s * 0.16]);
     for (let i = 0; i < 4; i++)
@@ -231,20 +351,18 @@ export function makeGroot(parent: T.Object3D) {
     h.oval(0xffefcb, [s * 0.104 - 0.006, 0.085, 0.179], [0.009, 0.008, 0.006]);
     h.oval(light, [s * 0.103, 0.113, 0.142], [0.043, 0.019, 0.034]);
   }
-  t.oval(gold, [0, 0.113, -0.101], [0.08, 0.18, 0.083], [-0.66, 0, 0]);
-  t.oval(light, [0, 0.298, -0.202], [0.097, 0.196, 0.102], [-0.24, 0, 0]);
-  for (let i = 0; i < 6; i++) {
-    const a = i / 5;
-    t.oval(
-      i % 2 ? light : 0xd8b47f,
-      [0.022 * Math.sin(i * 2), 0.125 + 0.258 * a, -0.128 - 0.12 * a],
-      [0.06 - 0.027 * a, 0.135 - 0.02 * a, 0.052],
-      [-0.88 + 0.46 * a, 0, 0.07 * Math.cos(i)],
-    );
-  }
-  t.oval(0xe4c28e, [0, 0.416, -0.213], [0.055, 0.095, 0.061], [0.16, 0, 0]);
+  const plume = canineProfile([
+    [0, 0, 0.052, 0.057],
+    [0.11, 0.047, 0.081, 0.081],
+    [0.22, 0.105, 0.103, 0.096],
+    [0.33, 0.14, 0.089, 0.083],
+    [0.425, 0.155, 0.059, 0.068],
+    [0.49, 0.138, 0.019, 0.033],
+    [0.507, 0.13, 0.002, 0.003],
+  ]);
+  t.mesh(plume, 0xdab680, [0, 0, 0], [1, 1, 1], [-1.9, 0, 0]);
   f.finish(root);
   h.finish(head);
   t.finish(tail);
-  return { root, head, tail };
+  return { root, head, tail, paws };
 }

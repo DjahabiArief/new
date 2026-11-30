@@ -43,3 +43,9 @@ Dari folder repo di Windows PowerShell, jalankan `powershell -NoProfile -Executi
 | Coba pada HP acuan | Catat perangkat, waktu muat, dan frame rate saat berjalan. Sasaran awal dari PRD adalah 30 fps stabil. Perangkat uji dan hasil aktual dicatat saat preview tersedia. |
 
 **Bahan tinjauan pertama** adalah preview yang bisa dimainkan serta cuplikan dari kamera gameplay di HP. Pemilik proyek menilai sudut kamera, proporsi karakter, suasana halaman, dan kenyamanan sapaan sebelum adegan berkembang ke pencarian kunci.
+
+## Pertemuan pertama dengan Groot — 30 November 2026
+
+Acuan wajah Gaellry adalah potret terbaru dari pemilik. Adegan uji mempertahankan ciri Groot pada gambar Autumn Village Walk. Saat pemain mendekat, Groot mengangkat kepala. Sapaan menahan gerak, mendekatkan kamera pada kedua karakter, lalu memberi pemain pilihan Elus Groot atau Lanjut berjalan. Elusan membuat Gaellry membungkuk dan mengarah ke kepala Groot. Setelah momen selesai pemain dapat bergerak kembali dan mengulangi sapaan.
+
+Seusai sapaan, tujuan mengarahkan pemain ke pintu cottage dan penjaga kebun. Memeriksa pintu atau berbicara menampilkan satu panel bawah dengan potret dari model permainan. Tombol kembali dan Esc mengembalikan kontrol. Penjaga kebun, dialog dan petunjuk bunga putih adalah materi uji tahap pertama. Identitas dan naskah cerita untuk produksi masih terbuka.

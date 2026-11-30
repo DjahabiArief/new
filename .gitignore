@@ -27,3 +27,8 @@ Thumbs.db
 
 # Local tooling caches
 .claude/tsc-cache/
+
+# Optional personal likeness map for local builds
+/game/personal/
+/docs/preview/stage1-*.png
+/game/dist/

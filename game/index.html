@@ -10,8 +10,11 @@
   <body>
     <main id="world" aria-label="Halaman rumah Gaellry"></main>
     <aside class="journal" aria-label="Tujuan prolog">
-      <div class="chapter">GAELLVERSE <span>／</span> PROLOG</div>
-      <strong id="goal" role="status">Hampiri Groot</strong>
+      <img id="avatar" alt="" width="58" height="58" />
+      <div>
+        <div class="chapter">GAELLVERSE <span>／</span> PROLOG</div>
+        <strong id="goal" role="status">Hampiri Groot</strong>
+      </div>
     </aside>
     <div id="marker" aria-hidden="true" hidden>Groot</div>
     <div class="controls">
@@ -19,6 +22,17 @@
     </div>
     <div id="pad" aria-label="Joystick gerak"><i></i></div>
     <button id="action" type="button" hidden><kbd>E</kbd><span>Sapa Groot</span></button>
+    <section id="encounter" role="dialog" aria-labelledby="speaker" aria-describedby="line" hidden>
+      <img id="speaker-art" alt="" width="72" height="72" />
+      <div class="speech">
+        <h2 id="speaker"></h2>
+        <p id="line"></p>
+      </div>
+      <div class="options">
+        <button id="pet" type="button">Elus Groot</button
+        ><button id="leave" type="button">Lanjut berjalan</button>
+      </div>
+    </section>
     <script type="module" src="/src.ts"></script>
   </body>
 </html>
